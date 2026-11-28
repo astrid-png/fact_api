@@ -29,3 +29,12 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+# Proteger configuraciones privadas
+.env.*
+!.env.example
+
+# Proteger certificados y claves
+*.pem
+*.pfx
+*.p12
+*.key

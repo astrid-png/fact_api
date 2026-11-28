@@ -125,48 +125,46 @@ class BoletaController extends Controller
     /**
      * Descargar XML de boleta
      */
+    
     public function downloadXml(string $id): Response
     {
         try {
             $boleta = Boleta::findOrFail($id);
-            
-            if (!$this->fileService->fileExists($boleta->xml_path)) {
+
+                $archivo = $this->fileService->downloadXml($boleta);
+
+            if ($archivo === null) {
                 return $this->notFoundResponse('XML no encontrado');
             }
 
-            return $this->fileService->downloadFile(
-                $boleta->xml_path,
-                $boleta->numero_completo . '.xml',
-                ['Content-Type' => 'application/xml']
-            );
-
+            return $archivo;
         } catch (Exception $e) {
             return $this->errorResponse('Error al descargar XML', $e);
         }
-    }
+   }
+
 
     /**
      * Descargar CDR de boleta
      */
+    
     public function downloadCdr(string $id): Response
     {
         try {
             $boleta = Boleta::findOrFail($id);
-            
-            if (!$this->fileService->fileExists($boleta->cdr_path)) {
+
+            $archivo = $this->fileService->downloadCdr($boleta);
+
+            if ($archivo === null) {
                 return $this->notFoundResponse('CDR no encontrado');
             }
 
-            return $this->fileService->downloadFile(
-                $boleta->cdr_path,
-                'R-' . $boleta->numero_completo . '.zip',
-                ['Content-Type' => 'application/zip']
-            );
-
+            return $archivo;
         } catch (Exception $e) {
             return $this->errorResponse('Error al descargar CDR', $e);
         }
     }
+
 
     /**
      * Descargar PDF de boleta
