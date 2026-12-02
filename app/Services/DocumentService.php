@@ -1439,11 +1439,11 @@ class DocumentService
             ]);
             
             // Configurar certificado
-            $certificadoContent = file_get_contents(storage_path('app/public/certificado/certificado.pem'));
+            $certificadoContent = file_get_contents(SunatCertificate::path());
             if ($certificadoContent === false) {
                 throw new Exception("No se pudo cargar el certificado");
             }
-            
+
             // Obtener credenciales GRE de la configuración de la empresa
             $company = $guide->company;
             
@@ -1574,11 +1574,11 @@ class DocumentService
             ]);
             
             // Configurar certificado
-            $certificadoContent = file_get_contents(storage_path('app/public/certificado/certificado.pem'));
+            $certificadoContent = file_get_contents(SunatCertificate::path());
             if ($certificadoContent === false) {
                 throw new Exception("No se pudo cargar el certificado");
             }
-            
+
             $api->setBuilderOptions([
                 'strict_variables' => true,
                 'optimizations' => 0,
