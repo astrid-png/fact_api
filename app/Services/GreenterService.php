@@ -58,8 +58,8 @@ class GreenterService
         
         // Configurar certificado cargando desde archivo
         try {
-            $certificadoPath = storage_path('app/public/certificado/certificado.pem');
-            
+            $certificadoPath = SunatCertificate::path();
+
             if (!file_exists($certificadoPath)) {
                 throw new Exception("Archivo de certificado no encontrado: " . $certificadoPath);
             }
@@ -110,8 +110,8 @@ class GreenterService
         
         // Configurar certificado
         try {
-            $certificadoPath = storage_path('app/public/certificado/certificado.pem');
-            
+            $certificadoPath = SunatCertificate::path();
+
             if (!file_exists($certificadoPath)) {
                 throw new Exception("Archivo de certificado no encontrado para GRE: " . $certificadoPath);
             }
